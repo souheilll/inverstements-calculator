@@ -23,5 +23,10 @@ export class UserInputsComponent {
     expectedReturn:+this.enteredExpectedReturn,
     annualInvestment:+this.enteredAnnualInv
   })
+
+    this.enteredInitInv='0'
+  this.enteredAnnualInv='0'
+  this.enteredExpectedReturn='5'
+  this.enteredDuration='10'
   }
 }
