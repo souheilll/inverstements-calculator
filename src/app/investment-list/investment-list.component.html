@@ -1,0 +1,49 @@
+@if(userInvestments.length===0){
+<p class="center">Please Enter Some Values And Press
+    <b>"Calculate"</b>
+</p>
+}
+@else {
+<table>
+    <thead>
+        <tr>
+            <th>
+                Year
+            </th>
+            <th>
+                Investment Value
+            </th>
+            <th>
+                Interest (Year)
+            </th>
+            <th>
+                Total Interest
+            </th>
+            <th>
+                Invested Capital
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (investment of userInvestments; track investment.year) {
+        <tr>
+            <td>
+                {{investment.year}}
+            </td>
+             <td>
+                {{investment.valueEndOfYear}}
+            </td>
+             <td>
+                {{investment.interest}}
+            </td>
+              <td>
+                {{investment.totalInterest}}
+            </td>
+              <td>
+                {{investment.totalAmountInvested}}
+            </td>
+        </tr>   
+        }
+    </tbody>
+</table>
+}

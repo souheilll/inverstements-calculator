@@ -5,11 +5,12 @@ import { UserInputData } from './user-inputs.model';
   providedIn: 'root'
 })
 export class InvestmentsService {
-
+  annualData:Investment[]=[];
   constructor() { }
 
+
 calculateInvestmentResults(data:UserInputData) {
-  const annualData = [];
+
   let investmentValue = data.initialInvestment;
 
   for (let i = 0; i < data.duration; i++) {
@@ -18,7 +19,7 @@ calculateInvestmentResults(data:UserInputData) {
     investmentValue += interestEarnedInYear + data.annualInvestment;
     const totalInterest =
       investmentValue - data.annualInvestment * year - data.initialInvestment;
-    annualData.push({
+    this.annualData.push({
       year: year,
       interest: interestEarnedInYear,
       valueEndOfYear: investmentValue,
@@ -28,7 +29,17 @@ calculateInvestmentResults(data:UserInputData) {
     });
   }
 
-  return annualData;
+  return this.annualData;
 
 }
+}
+
+export interface Investment{
+  year:number,
+  interest:number,
+  valueEndOfYear:number,
+  annualInvestment:number,
+  totalInterest:number,
+  totalAmountInvested:number
+
 }
