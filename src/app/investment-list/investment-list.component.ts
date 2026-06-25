@@ -1,10 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Investment, InvestmentsService } from '../user-inputs/investments.service';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-investment-list',
   standalone: true,
-  imports: [],
+  imports: [CurrencyPipe],
   templateUrl: './investment-list.component.html',
   styleUrl: './investment-list.component.css'
 })
