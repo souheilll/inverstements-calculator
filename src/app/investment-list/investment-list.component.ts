@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Investment, InvestmentsService } from '../user-inputs/investments.service';
 import { CurrencyPipe } from '@angular/common';
 
@@ -9,11 +9,11 @@ import { CurrencyPipe } from '@angular/common';
   templateUrl: './investment-list.component.html',
   styleUrl: './investment-list.component.css'
 })
-export class InvestmentListComponent implements OnInit {
+export class InvestmentListComponent {
   private investmentService=inject(InvestmentsService)
-  userInvestments:Investment[]=this.investmentService.annualData
 
-
-  ngOnInit(): void {
-  }
+get userInvestments():Investment[]{
+  return this.investmentService.annualData
+}
+ 
 }
