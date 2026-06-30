@@ -1,12 +1,6 @@
 import { Component } from '@angular/core';
-import {HeaderComponent} from './header/header.component'
-import {UserInputsComponent} from './user-inputs/user-inputs.component'
-import { InvestmentListComponent } from './investment-list/investment-list.component';
-
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports:[HeaderComponent,UserInputsComponent,InvestmentListComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
