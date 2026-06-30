@@ -1,10 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { InvestmentsService } from './investments.service';
 @Component({
   selector: 'app-user-inputs',
-  standalone: true,
-  imports: [FormsModule],
   templateUrl: './user-inputs.component.html',
   styleUrl: './user-inputs.component.css'
 })
